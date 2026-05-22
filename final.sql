@@ -135,9 +135,11 @@ BEFORE DELETE ON policies
 FOR EACH ROW
 	BEGIN
 		IF OLD.policy_status = 'Active'
-		THEN ;
+		THEN SIGNAL SQLSTATE '45000'
+			SET MESSAGE_TEXT = 'Không xoá được!';;
         END IF;
 	END //
 DELIMITER ;
 
 -- PHẦN 6
+CREATE PROCEDURE sp_check_claim_limit(IN cl_claim_id VARCHAR(255))
